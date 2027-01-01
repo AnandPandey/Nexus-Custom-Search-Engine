@@ -1,5 +1,5 @@
 # For a server of your own, such as an Azure or Oracle virtual machine:
-#   SITE=nexus-yourname.centralindia.cloudapp.azure.com docker compose -f deploy/compose.yaml up -d --build
+#   see setup.sh
 services:
   nexus:
     build: ..

@@ -58,23 +58,54 @@ download the file.
 
 Set `NEXUS_PUBLIC_URL` only if you add a domain of your own.
 
-## 2b. Azure for Students, or any other server
+## 2b. Azure for Students
 
-1. Sign up at [Azure for Students][azure] with your university address.
-2. Create a virtual machine: Ubuntu LTS, size `B2ats_v2` (the AMD one in the free list). Use an SSH key. Open ports
-   80 and 443. Allow port 22 only from your own address.
-3. On its public IP address, set a DNS name label. The server is then `LABEL.REGION.cloudapp.azure.com`.
-4. Connect, install [Docker](https://docs.docker.com/engine/install/ubuntu/) and add 2 GB of swap, because 1 GB
-   is tight while the image is built.
-5. Start it. Caddy gets the HTTPS certificate by itself:
+**Sign up.** Open [Azure for Students][azure] and choose the button to start. Sign in with a Microsoft account, then
+prove that you are a student with your university email address. The offer is for full-time students aged 18 or
+over, and only one per person. No payment card is needed.
+
+**Create the server.** In the [Azure portal](https://portal.azure.com) search for **Free services**, find the Linux
+virtual machine there and choose **Create**. Starting from that page matters: elsewhere the free size is not always
+the one selected. Then set:
+
+| Field | Value |
+|---|---|
+| Resource group | create new: `nexus` |
+| Virtual machine name | `nexus` |
+| Region | Central India, or another if it is refused |
+| Image | Ubuntu Server 24.04 LTS, x64 |
+| Size | `B2ats_v2`, or `B1s` if it is not offered |
+| Authentication | SSH public key, user `azureuser`, generate a new key pair |
+| Inbound ports | SSH (22), HTTP (80), HTTPS (443) |
+
+Choose **Review + create**, then **Create**, and download the private key. It opens your server, so keep it out of
+the project folder and never share it.
+
+**Give it a name.** On the server's page choose **Properties**, then the public IP address. Enter a DNS name label, such
+as `nexus-yourname`, and save. The address is then `nexus-yourname.centralindia.cloudapp.azure.com`.
+
+**Protect port 22.** Under **Networking**, change the source of the SSH rule from Any to your own IP address.
+
+**Install Nexus.** Connect from PowerShell on your computer, with the path of your key:
 
 ```
-git clone https://github.com/AnandPandey/Nexus-Custom-Search-Engine && cd Nexus-Custom-Search-Engine
-SITE=LABEL.REGION.cloudapp.azure.com docker compose -f deploy/compose.yaml up -d --build
+ssh -i $HOME\Downloads\nexus_key.pem azureuser@nexus-yourname.centralindia.cloudapp.azure.com
 ```
 
-Set a budget alert in Azure first. The disk and the public address can use some of the credit. After 12 months
-the free hours end.
+Then run these two lines on the server. The script adds swap, installs Docker and starts Nexus with HTTPS:
+
+```
+git clone https://github.com/AnandPandey/Nexus-Custom-Search-Engine
+bash Nexus-Custom-Search-Engine/deploy/setup.sh nexus-yourname.centralindia.cloudapp.azure.com
+```
+
+Run the second line again to update Nexus later.
+
+**Watch the credit.** The server is free for 750 hours a month, which is all month, for 12 months. Its public address is
+not listed among the free services, and a larger disk than the free one is not free either, so both can use some
+of the $100. Look at **Cost Management** after a few days. To stop all costs, delete the resource group `nexus`.
+
+The script works on any other Ubuntu server too.
 
 ## 3. Let search engines find it
 
