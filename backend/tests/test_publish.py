@@ -61,7 +61,9 @@ def test_pack_and_fetch(data, monkeypatch):
     (data / "public" / "queries.db").write_text("private")
     pack, fetch = script("pack_data"), script("fetch_data")
     monkeypatch.setattr(pack, "__file__", str(data / "pack_data.py"))
-    pack.main(data / "public", (data / "nexus-data.tar.gz").as_uri())
+    monkeypatch.setattr(pack, "PART", 1000)
+    pack.main(data / "public", (data / "parts").as_uri())
+    assert len(list((data / "parts").iterdir())) > 1
     fetch.main(data / "data.json", data / "server")
     assert sorted(path.name for path in (data / "server").iterdir()) == [
         "index",

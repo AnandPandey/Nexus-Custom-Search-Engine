@@ -35,20 +35,20 @@ are left out, because the copy is a public download with the full text of each p
 
 ```
 python -m nexus publish data/public
-python ../deploy/pack_data.py data/public https://github.com/AnandPandey/Nexus-Custom-Search-Engine/releases/download/data-1/nexus-data.tar.gz
+python ../deploy/pack_data.py data/public https://github.com/AnandPandey/Nexus-Custom-Search-Engine/releases/download/data-1
 ```
 
-This writes `data/nexus-data.tar.gz` and `deploy/data.json`, which holds its address and checksum. Upload
-the file first, because a build without it fails:
+This writes the data in parts to `data/parts`, and `deploy/data.json` with their addresses and checksum. Upload
+the parts first, because a build without it fails:
 
 ```
-gh release create data-1 data/nexus-data.tar.gz --title "Search data" --notes "Text from open-licence sites; see about.html"
+gh release create data-1 data/parts/* --title "Search data" --notes "Text from open-licence sites; see about.html"
 ```
 
 Then commit and push the project, with `deploy/data.json`.
 
 To update the data later, repeat this with `data-2`. The repository must be public, or the server cannot
-download the file.
+download the parts.
 
 ## 2a. Render
 
