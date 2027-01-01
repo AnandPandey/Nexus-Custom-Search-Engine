@@ -1,0 +1,317 @@
+[
+ {
+  "query": "read and write csv files",
+  "relevant": [
+   "https://docs.python.org/3/library/csv.html"
+  ]
+ },
+ {
+  "query": "parse json string",
+  "relevant": [
+   "https://docs.python.org/3/library/json.html"
+  ]
+ },
+ {
+  "query": "regular expressions",
+  "relevant": [
+   "https://docs.python.org/3/library/re.html",
+   "https://docs.python.org/3/howto/regex.html"
+  ]
+ },
+ {
+  "query": "how to sort a list",
+  "relevant": [
+   "https://docs.python.org/3/howto/sorting.html"
+  ]
+ },
+ {
+  "query": "priority queue",
+  "relevant": [
+   "https://docs.python.org/3/library/heapq.html",
+   "https://docs.python.org/3/library/queue.html"
+  ]
+ },
+ {
+  "query": "run a subprocess and capture output",
+  "relevant": [
+   "https://docs.python.org/3/library/subprocess.html"
+  ]
+ },
+ {
+  "query": "thread pool",
+  "relevant": [
+   "https://docs.python.org/3/library/concurrent.futures.html"
+  ]
+ },
+ {
+  "query": "event loop",
+  "relevant": [
+   "https://docs.python.org/3/library/asyncio-eventloop.html"
+  ]
+ },
+ {
+  "query": "async await coroutines",
+  "relevant": [
+   "https://docs.python.org/3/library/asyncio-task.html"
+  ]
+ },
+ {
+  "query": "parse command line arguments",
+  "relevant": [
+   "https://docs.python.org/3/library/argparse.html",
+   "https://docs.python.org/3/howto/argparse.html"
+  ]
+ },
+ {
+  "query": "generate random numbers",
+  "relevant": [
+   "https://docs.python.org/3/library/random.html"
+  ]
+ },
+ {
+  "query": "cryptographically secure random",
+  "relevant": [
+   "https://docs.python.org/3/library/secrets.html"
+  ]
+ },
+ {
+  "query": "date and time arithmetic",
+  "relevant": [
+   "https://docs.python.org/3/library/datetime.html"
+  ]
+ },
+ {
+  "query": "time zones",
+  "relevant": [
+   "https://docs.python.org/3/library/zoneinfo.html",
+   "https://docs.python.org/3/library/datetime.html"
+  ]
+ },
+ {
+  "query": "list comprehension",
+  "relevant": [
+   "https://docs.python.org/3/tutorial/datastructures.html"
+  ]
+ },
+ {
+  "query": "handle exceptions try except",
+  "relevant": [
+   "https://docs.python.org/3/tutorial/errors.html"
+  ]
+ },
+ {
+  "query": "define a class",
+  "relevant": [
+   "https://docs.python.org/3/tutorial/classes.html"
+  ]
+ },
+ {
+  "query": "virtual environment",
+  "relevant": [
+   "https://docs.python.org/3/library/venv.html",
+   "https://docs.python.org/3/tutorial/venv.html"
+  ]
+ },
+ {
+  "query": "sqlite database",
+  "relevant": [
+   "https://docs.python.org/3/library/sqlite3.html"
+  ]
+ },
+ {
+  "query": "unit testing",
+  "relevant": [
+   "https://docs.python.org/3/library/unittest.html"
+  ]
+ },
+ {
+  "query": "mock objects in tests",
+  "relevant": [
+   "https://docs.python.org/3/library/unittest.mock.html",
+   "https://docs.python.org/3/library/unittest.mock-examples.html"
+  ]
+ },
+ {
+  "query": "http server",
+  "relevant": [
+   "https://docs.python.org/3/library/http.server.html"
+  ]
+ },
+ {
+  "query": "fetch a url",
+  "relevant": [
+   "https://docs.python.org/3/howto/urllib2.html",
+   "https://docs.python.org/3/library/urllib.request.html"
+  ]
+ },
+ {
+  "query": "tcp socket programming",
+  "relevant": [
+   "https://docs.python.org/3/howto/sockets.html",
+   "https://docs.python.org/3/library/socket.html"
+  ]
+ },
+ {
+  "query": "logging to a file",
+  "relevant": [
+   "https://docs.python.org/3/howto/logging.html",
+   "https://docs.python.org/3/howto/logging-cookbook.html"
+  ]
+ },
+ {
+  "query": "compress gzip file",
+  "relevant": [
+   "https://docs.python.org/3/library/gzip.html"
+  ]
+ },
+ {
+  "query": "hash sha256",
+  "relevant": [
+   "https://docs.python.org/3/library/hashlib.html"
+  ]
+ },
+ {
+  "query": "binary search sorted list",
+  "relevant": [
+   "https://docs.python.org/3/library/bisect.html"
+  ]
+ },
+ {
+  "query": "count items in a list counter",
+  "relevant": [
+   "https://docs.python.org/3/library/collections.html"
+  ]
+ },
+ {
+  "query": "lru cache decorator",
+  "relevant": [
+   "https://docs.python.org/3/library/functools.html"
+  ]
+ },
+ {
+  "query": "abstract base class",
+  "relevant": [
+   "https://docs.python.org/3/library/abc.html"
+  ]
+ },
+ {
+  "query": "enum",
+  "relevant": [
+   "https://docs.python.org/3/library/enum.html",
+   "https://docs.python.org/3/howto/enum.html"
+  ]
+ },
+ {
+  "query": "dataclass",
+  "relevant": [
+   "https://docs.python.org/3/library/dataclasses.html"
+  ]
+ },
+ {
+  "query": "type hints",
+  "relevant": [
+   "https://docs.python.org/3/library/typing.html"
+  ]
+ },
+ {
+  "query": "context manager with statement",
+  "relevant": [
+   "https://docs.python.org/3/library/contextlib.html"
+  ]
+ },
+ {
+  "query": "profile slow code",
+  "relevant": [
+   "https://docs.python.org/3/library/profile.html"
+  ]
+ },
+ {
+  "query": "debugger breakpoint",
+  "relevant": [
+   "https://docs.python.org/3/library/pdb.html"
+  ]
+ },
+ {
+  "query": "descriptor protocol",
+  "relevant": [
+   "https://docs.python.org/3/howto/descriptor.html"
+  ]
+ },
+ {
+  "query": "iterators and generators functional style",
+  "relevant": [
+   "https://docs.python.org/3/howto/functional.html"
+  ]
+ },
+ {
+  "query": "unicode encoding",
+  "relevant": [
+   "https://docs.python.org/3/howto/unicode.html"
+  ]
+ },
+ {
+  "query": "temporary files",
+  "relevant": [
+   "https://docs.python.org/3/library/tempfile.html"
+  ]
+ },
+ {
+  "query": "copy files and directories",
+  "relevant": [
+   "https://docs.python.org/3/library/shutil.html"
+  ]
+ },
+ {
+  "query": "walk file system paths",
+  "relevant": [
+   "https://docs.python.org/3/library/pathlib.html",
+   "https://docs.python.org/3/library/os.path.html",
+   "https://docs.python.org/3/library/os.html"
+  ]
+ },
+ {
+  "query": "share memory between processes",
+  "relevant": [
+   "https://docs.python.org/3/library/multiprocessing.shared_memory.html",
+   "https://docs.python.org/3/library/multiprocessing.html"
+  ]
+ },
+ {
+  "query": "garbage collector",
+  "relevant": [
+   "https://docs.python.org/3/library/gc.html"
+  ]
+ },
+ {
+  "query": "operator precedence",
+  "relevant": [
+   "https://docs.python.org/3/reference/expressions.html"
+  ]
+ },
+ {
+  "query": "send email smtp",
+  "relevant": [
+   "https://docs.python.org/3/library/smtplib.html",
+   "https://docs.python.org/3/library/email.examples.html"
+  ]
+ },
+ {
+  "query": "xml parsing",
+  "relevant": [
+   "https://docs.python.org/3/library/xml.etree.elementtree.html"
+  ]
+ },
+ {
+  "query": "decimal floating point precision",
+  "relevant": [
+   "https://docs.python.org/3/library/decimal.html",
+   "https://docs.python.org/3/tutorial/floatingpoint.html"
+  ]
+ },
+ {
+  "query": "permutations and combinations",
+  "relevant": [
+   "https://docs.python.org/3/library/itertools.html"
+  ]
+ }
+]

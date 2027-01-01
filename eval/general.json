@@ -1,0 +1,421 @@
+[
+ {
+  "query": "capital of india",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Delhi",
+   "https://en.wikipedia.org/wiki/New_Delhi",
+   "https://en.wikivoyage.org/wiki/Delhi",
+   "https://en.wikivoyage.org/wiki/New_Delhi"
+  ]
+ },
+ {
+  "query": "capital of japan",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Tokyo",
+   "https://en.wikivoyage.org/wiki/Tokyo"
+  ]
+ },
+ {
+  "query": "capital of france",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Paris",
+   "https://en.wikivoyage.org/wiki/Paris"
+  ]
+ },
+ {
+  "query": "capital city of egypt",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Cairo",
+   "https://en.wikivoyage.org/wiki/Cairo"
+  ]
+ },
+ {
+  "query": "what is the capital of russia",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Moscow",
+   "https://en.wikivoyage.org/wiki/Moscow"
+  ]
+ },
+ {
+  "query": "capital of germany",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Berlin",
+   "https://en.wikivoyage.org/wiki/Berlin"
+  ]
+ },
+ {
+  "query": "highest mountain in the world",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Mount_Everest"
+  ]
+ },
+ {
+  "query": "longest river in africa",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Nile"
+  ]
+ },
+ {
+  "query": "largest ocean on earth",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Pacific_Ocean"
+  ]
+ },
+ {
+  "query": "biggest planet in the solar system",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Jupiter"
+  ]
+ },
+ {
+  "query": "planet with rings",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Saturn"
+  ]
+ },
+ {
+  "query": "closest star to earth",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Sun"
+  ]
+ },
+ {
+  "query": "red planet",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Mars"
+  ]
+ },
+ {
+  "query": "largest animal ever",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Blue_whale"
+  ]
+ },
+ {
+  "query": "fastest land animal",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Cheetah"
+  ]
+ },
+ {
+  "query": "largest hot desert",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Sahara"
+  ]
+ },
+ {
+  "query": "largest rainforest",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Amazon_rainforest"
+  ]
+ },
+ {
+  "query": "who invented the telephone",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+   "https://en.wikipedia.org/wiki/Telephone"
+  ]
+ },
+ {
+  "query": "who discovered penicillin",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "https://en.wikipedia.org/wiki/Penicillin"
+  ]
+ },
+ {
+  "query": "who painted the mona lisa",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+   "https://en.wikipedia.org/wiki/Mona_Lisa"
+  ]
+ },
+ {
+  "query": "author of romeo and juliet",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/William_Shakespeare",
+   "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+  ]
+ },
+ {
+  "query": "who developed the theory of relativity",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "https://en.wikipedia.org/wiki/Theory_of_relativity"
+  ]
+ },
+ {
+  "query": "first man on the moon",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Neil_Armstrong",
+   "https://en.wikipedia.org/wiki/Apollo_11"
+  ]
+ },
+ {
+  "query": "first president of the united states",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/George_Washington"
+  ]
+ },
+ {
+  "query": "first prime minister of india",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+  ]
+ },
+ {
+  "query": "father of the indian nation",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+  ]
+ },
+ {
+  "query": "leader of nazi germany",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Adolf_Hitler"
+  ]
+ },
+ {
+  "query": "civil rights leader i have a dream",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr."
+  ]
+ },
+ {
+  "query": "anti-apartheid president of south africa",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Nelson_Mandela"
+  ]
+ },
+ {
+  "query": "scientist who proposed evolution by natural selection",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Charles_Darwin"
+  ]
+ },
+ {
+  "query": "woman who won two nobel prizes for radioactivity",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Marie_Curie"
+  ]
+ },
+ {
+  "query": "queen of ancient egypt and lover of julius caesar",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Cleopatra"
+  ]
+ },
+ {
+  "query": "mughal emperor who built the taj mahal",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Shah_Jahan",
+   "https://en.wikipedia.org/wiki/Taj_Mahal"
+  ]
+ },
+ {
+  "query": "disease caused by lack of insulin",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Diabetes"
+  ]
+ },
+ {
+  "query": "heart attack",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Myocardial_infarction"
+  ]
+ },
+ {
+  "query": "high blood pressure",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Hypertension"
+  ]
+ },
+ {
+  "query": "illness spread by mosquitoes",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Malaria"
+  ]
+ },
+ {
+  "query": "how do plants make food from sunlight",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Photosynthesis"
+  ]
+ },
+ {
+  "query": "why do objects fall to the ground",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Gravity"
+  ]
+ },
+ {
+  "query": "molecule that carries genetic information",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/DNA"
+  ]
+ },
+ {
+  "query": "study of the mind and behavior",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Psychology"
+  ]
+ },
+ {
+  "query": "rise in prices over time",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Inflation"
+  ]
+ },
+ {
+  "query": "religion founded by siddhartha gautama",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Buddhism",
+   "https://en.wikipedia.org/wiki/The_Buddha"
+  ]
+ },
+ {
+  "query": "holy book of islam",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Quran"
+  ]
+ },
+ {
+  "query": "festival of lights",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Diwali"
+  ]
+ },
+ {
+  "query": "war between north and south of the united states",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/American_Civil_War"
+  ]
+ },
+ {
+  "query": "ship that sank after hitting an iceberg",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Titanic"
+  ]
+ },
+ {
+  "query": "bird that cannot fly and lives in antarctica",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Penguin"
+  ]
+ },
+ {
+  "query": "sport played with a bat ball and wickets",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Cricket"
+  ]
+ },
+ {
+  "query": "japanese dish of raw fish and rice",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Sushi"
+  ]
+ },
+ {
+  "query": "machine learning with layers of artificial neurons",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Deep_learning",
+   "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)"
+  ]
+ },
+ {
+  "query": "narendra modi",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Narendra_Modi"
+  ]
+ },
+ {
+  "query": "taj mahal",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Taj_Mahal"
+  ]
+ },
+ {
+  "query": "world war 2",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/World_War_II"
+  ]
+ },
+ {
+  "query": "sachin tendulkar",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
+  ]
+ },
+ {
+  "query": "french revolution",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/French_Revolution"
+  ]
+ },
+ {
+  "query": "black hole",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Black_hole"
+  ]
+ },
+ {
+  "query": "quantum mechanics",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Quantum_mechanics"
+  ]
+ },
+ {
+  "query": "roman empire",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Roman_Empire"
+  ]
+ },
+ {
+  "query": "isaac newton",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Isaac_Newton"
+  ]
+ },
+ {
+  "query": "mahabharata",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Mahabharata"
+  ]
+ },
+ {
+  "query": "periodic table",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Periodic_table"
+  ]
+ },
+ {
+  "query": "bitcoin",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Bitcoin"
+  ]
+ },
+ {
+  "query": "climate change",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Climate_change"
+  ]
+ },
+ {
+  "query": "great wall of china",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  ]
+ },
+ {
+  "query": "solar system",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Solar_System"
+  ]
+ },
+ {
+  "query": "artificial intelligence",
+  "relevant": [
+   "https://en.wikipedia.org/wiki/Artificial_intelligence"
+  ]
+ }
+]

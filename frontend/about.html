@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Nexus works: a search engine from scratch in Python</title>
+    <meta name="description" content="How the Nexus search engine crawls the web, builds an inverted index, ranks pages with BM25F and PageRank, and finds pages by meaning." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nexus" />
+    <meta property="og:title" content="How Nexus works: a search engine from scratch in Python" />
+    <meta property="og:description" content="Crawler, inverted index, BM25F, PageRank and search by meaning, explained." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <main class="about">
+      <a class="brand" href="/">Nexus</a>
+      <h1>How Nexus works</h1>
+      <p>Nexus is a custom search engine written in Python, without Elasticsearch or Lucene. It crawls web pages, builds its own index and decides which pages answer a search best.</p>
+      <h2>Crawling the web politely</h2>
+      <p>The crawler follows links from a list of starting pages. It obeys robots.txt, waits between requests to the same site, and skips copies of pages it already has.</p>
+      <h2>An inverted index</h2>
+      <p>For every word, the index lists the pages that contain it and where on the page it stands. That makes exact phrases and words near each other quick to find.</p>
+      <h2>Ranking with BM25F and PageRank</h2>
+      <p>BM25F scores how well the words in the title, headings, links and text match the search. PageRank adds how well linked a page is. Words that stand close together and a matching title raise the score further.</p>
+      <h2>Search by meaning</h2>
+      <p>A small language model turns passages and searches into vectors. Pages that are close in meaning are found even when they use other words, so a search for "heart attack" also finds "myocardial infarction".</p>
+      <h2>Results that explain themselves</h2>
+      <p>The menu beside each result shows what its score is made of. "More like this" and "Not relevant" adjust the results to what you are looking for.</p>
+      <h2>Where the pages come from</h2>
+      <p>Every result links to the original page, which belongs to its authors. Text from Wikipedia and Wikivoyage is shown under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence; the history of each article names its authors. MDN is under CC BY-SA 2.5, and Kubernetes, React, Go and Our World in Data are under CC BY 4.0. The documentation of Python, Rust and PostgreSQL has licences of its own. Nexus shortens the text and is not connected to any of these sites.</p>
+      <p><a href="/">Search with Nexus</a> or read the <a href="https://github.com/AnandPandey/Nexus-Custom-Search-Engine">source code on GitHub</a>.</p>
+    </main>
+  </body>
+</html>

@@ -1,22 +1,5 @@
-from fastapi import FastAPI
+"""Run with: uvicorn main:app"""
 
-app = FastAPI(
-    title="Nexus Search Engine",
-    description="A custom search engine built from scratch",
-    version="1.0.0"
-)
+from nexus.api import create_app
 
-
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to Nexus Search Engine"
-    }
-
-
-@app.get("/api/health")
-def health():
-    return {
-        "status": "ok",
-        "service": "Nexus API"
-    }
+app = create_app()

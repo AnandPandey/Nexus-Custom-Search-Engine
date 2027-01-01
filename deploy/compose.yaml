@@ -1,0 +1,18 @@
+# For a server of your own, such as an Azure or Oracle virtual machine:
+#   see setup.sh
+services:
+  nexus:
+    build: ..
+    restart: unless-stopped
+    environment:
+      NEXUS_PUBLIC_URL: https://${SITE:?set SITE to the address of this server}
+      NEXUS_QUERY_LOG: "off"
+  # Gets the certificate for HTTPS by itself and passes requests on.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${SITE} --to nexus:8000
+    ports: ["80:80", "443:443"]
+    volumes: [certificates:/data]
+volumes:
+  certificates:

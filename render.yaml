@@ -1,0 +1,12 @@
+# Render reads this file: New > Blueprint, then choose the repository.
+services:
+  - type: web
+    name: nexus-search
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      # Visitors' searches are nobody's business, and the free plan forgets files anyway.
+      - key: NEXUS_QUERY_LOG
+        value: "off"
