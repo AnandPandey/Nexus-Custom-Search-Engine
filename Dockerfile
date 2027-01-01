@@ -11,6 +11,9 @@ COPY backend/nexus nexus
 COPY backend/main.py .
 COPY frontend /app/frontend
 ENV NEXUS_DATA_DIR=/data
+# By default every thread gets a memory pool of its own, and 20 visitors at once needed
+# more than the 512 MB of a small server.
+ENV MALLOC_ARENA_MAX=2
 # Hosting services choose the port.
 ENV PORT=8000
 EXPOSE 8000

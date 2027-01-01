@@ -32,6 +32,7 @@ log = logging.getLogger("nexus.engine")
 
 MAX_RESULTS = 100
 RELOAD_SECONDS = 2.0
+MAX_RUNNING = 4  # searches at the same time
 NEAR_KM = 100.0
 EXPERIMENT_SHARE = 5  # percent of sessions that get the experimental ranking
 
@@ -132,11 +133,14 @@ class Engine:
         self,
         data_dir: Path,
         ranking: Ranking | None = None,
-        cache_size: int = 1000,
+        cache_size: int = 300,
         embedder: embed.Embedder | None = None,
         experiment: dict | None = None,
     ):
         self.directory = data_dir / "index"
+        # Every running search holds the text of its pages. Python computes one at a time
+        # anyway, so more of them at once would cost memory and win nothing.
+        self._running = threading.BoundedSemaphore(MAX_RUNNING)
         self.store = Store(data_dir / "nexus.db")
         # Online test: a few sessions get other ranking settings, and the log compares them.
         if experiment is None:
@@ -201,8 +205,10 @@ class Engine:
         marks = tuple(sorted(like)), tuple(sorted(unlike))
         key = (view.snapshot.generation, variant, " ".join(text.split()), page, size, marks)
         cached = self._cache.get(key)
-        response = cached or self._search(view, variant, text, page, size, marks)
-        if cached is None:
+        response = cached
+        if response is None:
+            with self._running:
+                response = self._search(view, variant, text, page, size, marks)
             self._cache.put(key, response)
         elapsed = (time.perf_counter() - started) * 1000
         self._latencies.append(elapsed)

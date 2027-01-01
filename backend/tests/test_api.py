@@ -113,6 +113,30 @@ def test_searches_do_not_wait_for_statistics(client, monkeypatch):
         assert stats.result(10).json()["crawl"]["pages"] == 3
 
 
+def test_only_a_few_searches_run_at_once(client, monkeypatch):
+    lock, running, most = threading.Lock(), 0, 0
+    search = engine_module.Engine._search
+
+    def counted(*args):
+        nonlocal running, most
+        with lock:
+            running += 1
+            most = max(most, running)
+        time.sleep(0.02)
+        try:
+            return search(*args)
+        finally:
+            with lock:
+                running -= 1
+
+    monkeypatch.setattr(engine_module.Engine, "_search", counted)
+    with ThreadPoolExecutor(12) as pool:
+        queries = [{"q": f"event {number}"} for number in range(24)]
+        answers = list(pool.map(lambda q: client.get("/api/search", params=q), queries))
+    assert all(answer.status_code == 200 for answer in answers)
+    assert 1 < most <= engine_module.MAX_RUNNING
+
+
 def test_new_index_is_served_without_restart(client, data, monkeypatch):
     monkeypatch.setattr(engine_module, "RELOAD_SECONDS", -1)
     path, store = data

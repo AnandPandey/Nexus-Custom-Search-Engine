@@ -85,6 +85,9 @@ def main() -> int:
     small = commands.add_parser("publish", help="make a small copy of the data for a public server")
     small.add_argument("folder", type=Path, help="a new or empty folder")
     small.add_argument("--pages", type=int, default=4000)
+    small.add_argument(
+        "--first", type=Path, action="append", default=[], help="a file of URLs to always include"
+    )
 
     pooling = commands.add_parser("pool", help="list pages to judge for new test queries")
     pooling.add_argument("queries", nargs="+")
@@ -192,8 +195,11 @@ def main() -> int:
         from .publish import OPEN_SITES, publish
 
         model = args.data / "model"
+        wanted = [url for file in args.first for url in file.read_text("utf-8").split()]
         try:
-            made = publish(args.data, args.folder, args.pages, list(OPEN_SITES), embed.load(model))
+            made = publish(
+                args.data, args.folder, args.pages, list(OPEN_SITES), embed.load(model), wanted
+            )
         except FileExistsError as error:
             print(f"error: {error}")
             return 1
