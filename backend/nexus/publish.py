@@ -6,6 +6,7 @@ licence lets others pass them on, because the copy has the full text of every pa
 """
 
 import sqlite3
+from collections.abc import Sequence
 from pathlib import Path
 
 from .embed import Embedder
@@ -30,33 +31,42 @@ OPEN_SITES = {
 WORKING_TABLES = ("links", "frontier", "visits", "feeds", "removed")
 
 
-def choose(data: Path, count: int, sites: list[str]) -> list[int]:
-    """The ids of the best pages by PageRank.
+def choose(data: Path, count: int, sites: list[str], wanted: Sequence[str] = ()) -> list[int]:
+    """The ids of the best pages: the wanted addresses, then by PageRank.
 
-    Half of the places are shared equally, or the largest site would push out the rest.
-    The other half goes to the best pages that are left.
+    PageRank alone prefers countries and years, which every article links to, over what
+    people look for. Half of the remaining places are shared equally, or the largest site
+    would push out the rest. The other half goes to the best pages that are left.
     """
     store = Store(data / "nexus.db")
-    hosts, ranks = store.hosts(), Snapshot(data / "index").ranks
+    hosts, ranks, resolve = store.hosts(), Snapshot(data / "index").ranks, store.resolver()
     store.close()
     ordered = sorted((i for i in ranks if hosts.get(i) in sites), key=lambda i: -ranks[i])
-    share = count // (2 * len(sites))
+    allowed = set(ordered)
+    chosen = list(dict.fromkeys(i for url in wanted if (i := resolve.get(url)) in allowed))[:count]
+    ordered = [page for page in ordered if page not in set(chosen)]
+    share = (count - len(chosen)) // (2 * len(sites))
     first: dict[str, list[int]] = {site: [] for site in sites}
     rest = []
     for page in ordered:
         group = first[hosts[page]]
         (group if len(group) < share else rest).append(page)
-    chosen = [page for group in first.values() for page in group]
+    chosen += [page for group in first.values() for page in group]
     return sorted(chosen + rest[: count - len(chosen)])
 
 
 def publish(
-    data: Path, target: Path, count: int, sites: list[str], embedder: Embedder | None
+    data: Path,
+    target: Path,
+    count: int,
+    sites: list[str],
+    embedder: Embedder | None,
+    wanted: Sequence[str] = (),
 ) -> dict:
     """Write the small copy to an empty folder."""
     if target.exists() and any(target.iterdir()):
         raise FileExistsError(f"{target} is not empty")
-    pages = choose(data, count, sites)
+    pages = choose(data, count, sites, wanted)
     store = Store(target / "nexus.db")
     database = sqlite3.connect(target / "nexus.db", isolation_level=None)
     database.execute("ATTACH ? AS source", (str(data / "nexus.db"),))

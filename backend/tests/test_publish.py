@@ -55,6 +55,22 @@ def test_only_open_sites_and_every_one_of_them(data):
         publish(data / "data", data / "public", 6, sites, None)
 
 
+def test_wanted_pages_come_first(data):
+    wanted = [
+        "https://open.test/7",
+        "https://closed.test/1",
+        "https://nowhere.test/",
+        "https://open.test/7",
+    ]
+    store = Store(data / "data" / "nexus.db")
+    page = store.resolver()["https://open.test/7"]
+    store.close()
+    sites = ["open.test", "small.test"]
+    assert choose(data / "data", 1, sites, wanted) == [page]
+    chosen = choose(data / "data", 6, sites, wanted)
+    assert page in chosen and len(set(chosen)) == 6
+
+
 def test_pack_and_fetch(data, monkeypatch):
     publish(data / "data", data / "public", 6, ["open.test"], None)
     (data / "public" / "model").mkdir()
