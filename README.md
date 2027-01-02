@@ -1,5 +1,8 @@
 # Nexus
 
+**Try it live: [nexus-search-vl6s.onrender.com](https://nexus-search-vl6s.onrender.com/)**. It runs on a free
+server that sleeps when idle, so the first visit can take a minute. The live index holds 4,000 pages.
+
 A web search engine written from scratch in Python: crawler, on-disk inverted index, ranking, spelling
 correction, autocomplete, search by meaning and web page. No Elasticsearch, Lucene or Whoosh.
 Third-party code is used for HTTP (`requests`, FastAPI), HTML parsing (BeautifulSoup), and for running
