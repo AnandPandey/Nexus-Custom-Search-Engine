@@ -180,6 +180,8 @@ def test_search_engines_can_list_the_site(data, monkeypatch):
             found = extract(page.content, url)
             assert "search engine" in found.title
             assert "search engine" in found.text
+        # Google checks this tag again from time to time, so it has to stay.
+        assert '<meta name="google-site-verification" content="' in client.get("/").text
         assert client.get("/?q=loop").headers["x-robots-tag"] == "noindex"
         assert client.get("/api/search?q=loop").headers["x-robots-tag"] == "noindex"
 
